@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub Pro</title>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial;
+            transition: 0.3s;
+        }
+
+        /* DARK MODE */
+        .dark {
+            background: #111;
+            color: white;
+        }
+
+        .dark .course-card {
+            background: #222;
+            color: white;
+        }
+
+        .dark header {
+            background: #000;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 5px;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 120px 20px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background: #ff4b5c;
+            padding: 12px 25px;
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #ff1e3c;
+        }
+
+        /* COURSES */
+        .courses {
+            padding: 60px 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        .course-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .course-content {
+            padding: 15px;
+        }
+
+        /* STATS */
+        .stats {
+            text-align: center;
+            padding: 40px;
+            background: #f1f1f1;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* MOBILE */
+        @media(max-width:768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                background: #667eea;
+                width: 100%;
+                text-align: center;
+            }
+
+            .hamburger {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h2>LearnHub</h2>
+
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Courses</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+
+            <button onclick="toggleDark()">🌙</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Learn Skills Fast 🚀</h1>
+        <p>Start learning coding, data science and more</p>
+        <a href="#" class="btn">Start Now</a>
+    </section>
+
+    <section class="stats">
+        <h2>🔥 5000+ Students | 100+ Courses | 4.8 Rating</h2>
+    </section>
+
+    <section class="courses">
+        <h2 style="text-align:center;margin-bottom:20px;">Courses</h2>
+
+        <div class="grid">
+
+            <div class="course-card">
+                <img src="https://source.unsplash.com/400x200/?coding">
+                <div class="course-content">
+                    <h3>Web Development</h3>
+                    <p>₹499</p>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <img src="https://source.unsplash.com/400x200/?data">
+                <div class="course-content">
+                    <h3>Data Science</h3>
+                    <p>₹399</p>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <img src="https://source.unsplash.com/400x200/?mobile-app">
+                <div class="course-content">
+                    <h3>App Development</h3>
+                    <p>₹599</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 LearnHub | Made by You 😎</p>
+    </footer>
+
+    <script>
+        // MOBILE MENU
+        const hamburger = document.querySelector(".hamburger");
+        const nav = document.querySelector(".nav-links");
+
+        hamburger.addEventListener("click", () => {
+            nav.style.display = nav.style.display === "flex" ? "none" : "flex";
+        });
+
+        // DARK MODE
+        function toggleDark() {
+            document.body.classList.toggle("dark");
+        }
+    </script>
+
+</body>
+
+</html>
